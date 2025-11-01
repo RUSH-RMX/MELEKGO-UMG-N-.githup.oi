@@ -1,0 +1,77 @@
+/*
+ * Bu dosyanın adı: Untitled-1.css
+ * Bu CSS, HTML dosyanızdaki .halo, .text-wrap ve .center-text öğelerini biçimlendirir.
+ */
+
+/* Genel Sıfırlama ve Arka Plan */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden; /* Canvas ve parçacıkların taşmasını önle */
+    background-color: #000; /* Siyah Arka Plan */
+    font-family: 'Rubik', sans-serif;
+    color: #fff;
+    user-select: none; /* Metin seçmeyi engelle */
+}
+
+/* 🖼️ Ana Ekran Konumlandırması */
+#secondScreen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 💻 Canvas Ayarları (Parçacıkların Çizildiği Alan) */
+#canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5; /* Metnin arkasında kalsın */
+    pointer-events: none; /* Tıklamaların altındaki elemanlara geçmesini sağla */
+}
+
+/* ✨ Metin Sarmalayıcı */
+.text-wrap {
+    position: relative;
+    z-index: 10; /* Parçacıkların üzerinde kalsın */
+    text-align: center;
+    line-height: 1;
+}
+
+/* 💖 Merkez Metin (MELEĞİMİN) */
+#centerText {
+    font-size: clamp(2.5rem, 5vw, 6rem); /* Ekran boyutuna göre ayarla */
+    font-weight: 700;
+    text-transform: uppercase;
+    /* Renk ve gölge JavaScript'teki CSS değişkeni (var(--main-hue-color)) ile ayarlanır */
+}
+
+/* ❤ Alt Metin (DOĞUM GÜNÜ KUTLU OLSUN!) */
+.sub {
+    display: block;
+    font-size: clamp(1rem, 2.5vw, 2.5rem);
+    font-weight: 400;
+    margin-top: 10px;
+}
+
+/* 🌟 Halo Efekti (Merkeze yakın hafif ışıma) */
+.halo {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1px; /* Boyutun küçük olması gerekiyor, ışıma box-shadow ile veriliyor */
+    height: 1px;
+    border-radius: 50%;
+    z-index: 2; /* Canvas'ın altında kalsın */
+    /* Işıma efekti ve rengi JavaScript ile ayarlanır (var(--main-hue-color)) */
+    opacity: 0.6;
+}
